@@ -1,7 +1,6 @@
 package com.kaushik.expensetracker.security;
 
 import java.nio.charset.StandardCharsets;
-import java.security.Key;
 import java.util.Date;
 
 import javax.crypto.SecretKey;
@@ -19,7 +18,10 @@ public class JwtService {
     @Value("${jwt.secret}")
     private String secretKey;
 
-    private Key getSigningKey() {
+    @Value("${jwt.expiration}")
+    private long jwtExpiration;
+
+    private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(
                 secretKey.getBytes(StandardCharsets.UTF_8));
     }
@@ -29,13 +31,13 @@ public class JwtService {
         Date now = new Date();
 
         Date expiryDate = new Date(
-                now.getTime() + 24 * 60 * 60 * 1000);
+                now.getTime() + jwtExpiration);
 
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .issuedAt(now)
                 .expiration(expiryDate)
-                .signWith(getSigningKey())
+                .signWith(getSigningKey(), Jwts.SIG.HS256)
                 .compact();
     }
 
