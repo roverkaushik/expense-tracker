@@ -5,8 +5,11 @@ import org.springframework.stereotype.Service;
 import com.kaushik.expensetracker.dto.ExpenseRequest;
 import com.kaushik.expensetracker.dto.ExpenseResponse;
 import com.kaushik.expensetracker.entity.Expense;
+import com.kaushik.expensetracker.entity.User;
 import com.kaushik.expensetracker.mapper.ExpenseMapper;
 import com.kaushik.expensetracker.repository.ExpenseRepository;
+import com.kaushik.expensetracker.repository.UserRepository;
+
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -19,11 +22,22 @@ public class ExpenseServiceImpl implements ExpenseService {
 
     private final ExpenseRepository expenseRepository;
     private final ExpenseMapper expenseMapper;
+    private final UserRepository userRepository;
 
     @Override
+    @Transactional
     public ExpenseResponse createExpense(ExpenseRequest request) {
 
+        User user = userRepository.findById(1L)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
         Expense expense = expenseMapper.toEntity(request);
+
+        // This must happen BEFORE repository.save()
+        expense.setUser(user);
+
+        System.out.println("User ID: " + expense.getUser().getUserId());
+
         Expense savedExpense = expenseRepository.save(expense);
 
         return expenseMapper.toResponse(savedExpense);
