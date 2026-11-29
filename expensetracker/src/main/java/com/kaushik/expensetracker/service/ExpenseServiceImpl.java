@@ -7,7 +7,6 @@ import com.kaushik.expensetracker.dto.ExpenseResponse;
 import com.kaushik.expensetracker.entity.Expense;
 import com.kaushik.expensetracker.mapper.ExpenseMapper;
 import com.kaushik.expensetracker.repository.ExpenseRepository;
-import com.kaushik.expensetracker.repository.UserRepository;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
@@ -19,7 +18,6 @@ import java.util.List;
 public class ExpenseServiceImpl implements ExpenseService {
 
     private final ExpenseRepository expenseRepository;
-    private final UserRepository userRepository;
     private final ExpenseMapper expenseMapper;
 
     @Override
