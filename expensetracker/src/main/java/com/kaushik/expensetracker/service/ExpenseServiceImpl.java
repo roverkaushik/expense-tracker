@@ -2,6 +2,7 @@ package com.kaushik.expensetracker.service;
 
 import org.springframework.stereotype.Service;
 
+import com.kaushik.expensetracker.common.exception.ResourceNotFoundException;
 import com.kaushik.expensetracker.dto.ExpenseRequest;
 import com.kaushik.expensetracker.dto.ExpenseResponse;
 import com.kaushik.expensetracker.entity.Expense;
@@ -53,7 +54,7 @@ public class ExpenseServiceImpl implements ExpenseService {
     @Transactional(readOnly = true)
     public ExpenseResponse getExpenseById(Long id) {
         Expense expense = expenseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Expense not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Expense not found with id: " + id));
 
         return expenseMapper.toResponse(expense);
     }
@@ -63,7 +64,7 @@ public class ExpenseServiceImpl implements ExpenseService {
     public ExpenseResponse updateExpense(Long id, ExpenseRequest request) {
 
         Expense expense = expenseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Expense not found with id: " + id));
 
         expense.setAmount(request.getAmount());
@@ -81,7 +82,7 @@ public class ExpenseServiceImpl implements ExpenseService {
     public void deleteExpense(Long id) {
 
         Expense expense = expenseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Expense not found with id: " + id));
 
         expenseRepository.delete(expense);

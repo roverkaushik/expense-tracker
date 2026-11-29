@@ -29,8 +29,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> getExpenseById(
-            @PathVariable Long id) {
+    public ResponseEntity<UserResponse> getExpenseById(@Valid @PathVariable Long id) {
 
         return ResponseEntity.ok(userService.getUserById(id));
     }

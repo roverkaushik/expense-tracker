@@ -2,7 +2,6 @@ package com.kaushik.expensetracker.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,13 +13,13 @@ import lombok.Setter;
 @AllArgsConstructor
 public class UserRequest {
 
-    @NotBlank
+    @NotBlank(message = "First Name is required")
     private String firstName;
-    @NotBlank
+    @NotBlank(message = "Last Name is required")
     private String lastName;
-    @NotBlank
-    @Email
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email format")
     private String email;
-    @NotBlank
+    @NotBlank(message = "Contact Number is required")
     private String contactNumber;
 }

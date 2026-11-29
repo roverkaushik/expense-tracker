@@ -1,5 +1,6 @@
 package com.kaushik.expensetracker.service;
 
+import com.kaushik.expensetracker.common.exception.DuplicateResourceException;
 import com.kaushik.expensetracker.dto.UserRequest;
 import com.kaushik.expensetracker.dto.UserResponse;
 import com.kaushik.expensetracker.mapper.UserMapper;
@@ -23,6 +24,12 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public UserResponse createUser(UserRequest request) {
         User user = userMapper.toEntity(request);
+
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new DuplicateResourceException(
+                    "Email already registered: " + request.getEmail());
+        }
+
         User savedUser = userRepository.save(user);
 
         return userMapper.toResponse(savedUser);

@@ -30,8 +30,7 @@ public class ExpenseController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ExpenseResponse> getExpenseById(
-            @PathVariable Long id) {
+    public ResponseEntity<ExpenseResponse> getExpenseById(@Valid @PathVariable Long id) {
 
         return ResponseEntity.ok(expenseService.getExpenseById(id));
     }
