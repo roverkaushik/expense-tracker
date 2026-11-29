@@ -20,6 +20,7 @@ public class UserMapper {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setContactNumber(request.getContactNumber());
+        user.setPassword(request.getPassword());
 
         return user;
     }
