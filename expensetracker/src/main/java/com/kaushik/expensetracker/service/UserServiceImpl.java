@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.kaushik.expensetracker.entity.Expense;
 import com.kaushik.expensetracker.entity.User;
 import java.util.List;
 
@@ -37,7 +36,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse getUserById(Long userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Expense not found with userId: " + userId));
+                .orElseThrow(() -> new RuntimeException("User not found with userId: " + userId));
 
         return userMapper.toResponse(user);
     }
@@ -65,7 +64,7 @@ public class UserServiceImpl implements UserService {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException(
-                        "Expense not found with userId: " + userId));
+                        "User not found with userId: " + userId));
 
         userRepository.delete(user);
     }

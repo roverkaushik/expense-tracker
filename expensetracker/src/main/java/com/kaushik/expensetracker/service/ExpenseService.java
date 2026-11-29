@@ -2,7 +2,6 @@ package com.kaushik.expensetracker.service;
 
 import com.kaushik.expensetracker.dto.ExpenseRequest;
 import com.kaushik.expensetracker.dto.ExpenseResponse;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
