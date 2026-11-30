@@ -412,7 +412,7 @@ mvn spring-boot:run
 
 Software Engineer with a passion for backend development, Spring Boot, and building scalable applications.
 
-- GitHub: 
-- LinkedIn: 
+- GitHub: https://github.com/roverkaushik
+- LinkedIn: https://www.linkedin.com/in/kaushik-n-b9b436104/
 
 Feel free to connect, provide feedback, or contribute to this project.
