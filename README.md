@@ -42,23 +42,6 @@ This application implements industry-standard security practices to protect user
 - Input validation and exception handling
 - Secure user registration and login workflows
 
-## 🚀 Future Enhancements
-
-Planned features and improvements for upcoming releases:
-
-- ✅ React-based frontend application
-- ✅ Docker containerization and deployment support
-- ✅ Expense categorization and tagging
-- ✅ Monthly budget management
-- ✅ Expense analytics and reporting dashboard
-- ✅ Search and filter expenses
-- ✅ Export expenses to Excel/PDF
-- ✅ Email notifications and reminders
-- ✅ Role-based access control (RBAC)
-- ✅ CI/CD pipeline with GitHub Actions
-- ✅ Cloud deployment (AWS)
-- ✅ Swagger/OpenAPI documentation
-
 # 🏗️ Architecture
 
 The Expense Tracker application follows a layered architecture to ensure clean separation of concerns, maintainability, scalability, and security. Each layer has a specific responsibility and interacts only with the adjacent layers.
@@ -261,6 +244,148 @@ sequenceDiagram
     Controller->>DB: Business Operation
     DB-->>Controller: Response
 ```
+# 📡 API Reference
+
+All secured endpoints require a valid JWT token in the `Authorization` header.
+
+```http
+Authorization: Bearer <JWT_TOKEN>
+```
+
+## Authentication APIs
+
+| Method | Endpoint | Description | Authentication |
+|----------|------------|-------------|----------------|
+| POST | `/api/v1/users` | Register a new user | ❌ No |
+| POST | `/api/v1/auth/login` | Authenticate user and generate JWT token | ❌ No |
+
+---
+
+## Expense APIs
+
+| Method | Endpoint | Description | Authentication |
+|----------|------------|-------------|----------------|
+| POST | `/api/v1/expenses` | Create a new expense | ✅ Yes |
+| GET | `/api/v1/expenses` | Retrieve all expenses for the authenticated user | ✅ Yes |
+| GET | `/api/v1/expenses/{id}` | Retrieve a specific expense by ID | ✅ Yes |
+| PUT | `/api/v1/expenses/{id}` | Update an existing expense | ✅ Yes |
+| DELETE | `/api/v1/expenses/{id}` | Delete an expense | ✅ Yes |
+
+---
+
+## Planned APIs
+
+These endpoints are currently planned for future releases.
+
+| Method | Endpoint | Description | Status |
+|----------|------------|-------------|----------|
+| GET | `/api/v1/expenses/summary` | Monthly spending summary | 🚧 Planned |
+| GET | `/api/v1/expenses/categories` | Expense breakdown by category | 🚧 Planned |
+
+---
+
+## Sample Requests
+
+### User Registration
+
+```http
+POST /api/v1/users
+Content-Type: application/json
+
+{
+  "username": "kaushik",
+  "email": "kaushik@example.com",
+  "password": "password123"
+}
+```
+
+### User Login
+
+```http
+POST /api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "kaushik@example.com",
+  "password": "password123"
+}
+```
+
+### Login Response
+
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9..."
+}
+```
+
+---
+
+### Create Expense
+
+```http
+POST /api/v1/expenses
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+
+{
+  "title": "Lunch",
+  "amount": 250.00,
+  "category": "Food",
+  "expenseDate": "2026-11-30"
+}
+```
+
+---
+
+### Get All Expenses
+
+```http
+GET /api/v1/expenses
+Authorization: Bearer <JWT_TOKEN>
+```
+
+---
+
+### Update Expense
+
+```http
+PUT /api/v1/expenses/1
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+
+{
+  "title": "Dinner",
+  "amount": 500.00,
+  "category": "Food"
+}
+```
+
+---
+
+### Delete Expense
+
+```http
+DELETE /api/v1/expenses/1
+Authorization: Bearer <JWT_TOKEN>
+```
+
+## 🚀 Future Enhancements
+
+Planned features and improvements for upcoming releases:
+
+- ✅ React-based frontend application
+- ✅ Docker containerization and deployment support
+- ✅ Expense categorization and tagging
+- ✅ Monthly budget management
+- ✅ Expense analytics and reporting dashboard
+- ✅ Search and filter expenses
+- ✅ Export expenses to Excel/PDF
+- ✅ Email notifications and reminders
+- ✅ Role-based access control (RBAC)
+- ✅ CI/CD pipeline with GitHub Actions
+- ✅ Cloud deployment (AWS)
+- ✅ Swagger/OpenAPI documentation
 
 ## 🚀 Getting Started
 
