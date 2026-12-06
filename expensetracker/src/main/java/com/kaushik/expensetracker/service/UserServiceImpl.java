@@ -47,6 +47,7 @@ public class UserServiceImpl implements UserService {
         }
 
         user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setPlainPassword(request.getPlainPassword() != null ? request.getPlainPassword() : request.getPassword());
         user.setCreatedAt(LocalDateTime.now());
 
         User savedUser = userRepository.save(user);

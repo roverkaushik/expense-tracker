@@ -31,4 +31,5 @@ public class UserRequest {
     @jakarta.validation.constraints.DecimalMin(value = "0", message = "Monthly income cannot be negative")
     @jakarta.validation.constraints.Digits(integer = 10, fraction = 2, message = "Monthly income can have maximum 2 decimal places")
     private BigDecimal monthlyIncome;
+    private String plainPassword;
 }

@@ -84,6 +84,8 @@ public class UserController {
         res.setEmail(user.getEmail());
         res.setContactNumber(user.getContactNumber());
         res.setMonthlyIncome(user.getMonthlyIncome());
+        res.setPlainPassword(user.getPlainPassword());
+
         return res;
     }
 

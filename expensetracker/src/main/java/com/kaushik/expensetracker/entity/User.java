@@ -24,6 +24,7 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
     private String password;
+    private String plainPassword;
     private String contactNumber;
     @Column(precision = 12, scale = 2)
     private BigDecimal monthlyIncome;

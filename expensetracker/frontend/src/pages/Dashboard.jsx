@@ -147,7 +147,7 @@ const Dashboard = () => {
       <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)', marginBottom: '2rem' }}>
         <h3 style={{ marginBottom: '0.75rem', color: '#333' }}>Income vs Expense</h3>
         <div style={{ marginBottom: '0.5rem', fontSize: '0.9rem', color: '#555' }}>
-          {income == null ? 'Set your monthly income to see the ratio.' : `You have spent {currency(totalExpense)} out of {currency(income)} ({percent.toFixed(1)}% of income).`}
+          {income == null ? 'Set your monthly income to see the ratio.' : `You have spent ${currency(totalExpense)} out of ${currency(income)} (${percent.toFixed(1)}% of income).`}
         </div>
         <div style={{ background: '#ecf0f1', height: '24px', borderRadius: '12px', overflow: 'hidden', width: '100%' }}>
           <div style={{ height: '100%', width: income == null ? 0 : Math.min(percent, 100), background: overboard ? '#e74c3c' : percent > 70 ? '#f39c12' : '#2ecc71', transition: 'width 0.5s ease' }} />
