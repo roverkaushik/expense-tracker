@@ -14,12 +14,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
+import com.kaushik.expensetracker.repository.RevokedTokenRepository;
+
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final CustomUserDetailsService userDetailsService;
+    private final RevokedTokenRepository revokedTokenRepository;
 
     @Override
     protected void doFilterInternal(
@@ -41,6 +44,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         if (username != null
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
+
+            // Check if token is revoked
+            String jti = jwtService.extractJti(jwt);
+            if (revokedTokenRepository.existsByJti(jti)) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.getWriter().write("Token has been revoked. Please login again.");
+                return;
+            }
 
             UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 

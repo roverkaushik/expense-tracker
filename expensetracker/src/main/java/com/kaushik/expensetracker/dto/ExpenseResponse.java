@@ -15,6 +15,7 @@ import java.time.LocalDate;
 public class ExpenseResponse {
 
     private Long id;
+    private Long userId;
     private BigDecimal amount;
     private String category;
     private String description;

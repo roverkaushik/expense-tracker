@@ -34,6 +34,7 @@ public class ExpenseMapper {
         ExpenseResponse response = new ExpenseResponse();
 
         response.setId(expense.getId());
+        response.setUserId(expense.getUser().getUserId());
         response.setAmount(expense.getAmount());
         response.setCategory(expense.getCategory());
         response.setExpenseDate(expense.getExpenseDate());

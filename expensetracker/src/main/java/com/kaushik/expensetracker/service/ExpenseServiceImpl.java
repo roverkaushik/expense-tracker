@@ -1,5 +1,6 @@
 package com.kaushik.expensetracker.service;
 
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.kaushik.expensetracker.common.exception.ResourceNotFoundException;
@@ -25,19 +26,21 @@ public class ExpenseServiceImpl implements ExpenseService {
     private final ExpenseMapper expenseMapper;
     private final UserRepository userRepository;
 
+    private User getCurrentUser() {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+    }
+
     @Override
     @Transactional
     public ExpenseResponse createExpense(ExpenseRequest request) {
 
-        User user = userRepository.findById(1L)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        User currentUser = getCurrentUser();
 
         Expense expense = expenseMapper.toEntity(request);
 
-        // This must happen BEFORE repository.save()
-        expense.setUser(user);
-
-        System.out.println("User ID: " + expense.getUser().getUserId());
+        expense.setUser(currentUser);
 
         Expense savedExpense = expenseRepository.save(expense);
 
@@ -47,14 +50,21 @@ public class ExpenseServiceImpl implements ExpenseService {
     @Override
     @Transactional(readOnly = true)
     public List<ExpenseResponse> getAllExpenses() {
-        return expenseRepository.findAll().stream().map(expenseMapper::toResponse).toList();
+        User currentUser = getCurrentUser();
+        return expenseRepository.findAllByUser_UserId(currentUser.getUserId()).stream()
+                .map(expenseMapper::toResponse).toList();
     }
 
     @Override
     @Transactional(readOnly = true)
     public ExpenseResponse getExpenseById(Long id) {
+        User currentUser = getCurrentUser();
         Expense expense = expenseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Expense not found with id: " + id));
+
+        if (!expense.getUser().getUserId().equals(currentUser.getUserId())) {
+            throw new ResourceNotFoundException("Expense not found with id: " + id);
+        }
 
         return expenseMapper.toResponse(expense);
     }
@@ -63,9 +73,14 @@ public class ExpenseServiceImpl implements ExpenseService {
     @Transactional
     public ExpenseResponse updateExpense(Long id, ExpenseRequest request) {
 
+        User currentUser = getCurrentUser();
         Expense expense = expenseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Expense not found with id: " + id));
+
+        if (!expense.getUser().getUserId().equals(currentUser.getUserId())) {
+            throw new ResourceNotFoundException("Expense not found with id: " + id);
+        }
 
         expense.setAmount(request.getAmount());
         expense.setCategory(request.getCategory());
@@ -81,9 +96,14 @@ public class ExpenseServiceImpl implements ExpenseService {
     @Transactional
     public void deleteExpense(Long id) {
 
+        User currentUser = getCurrentUser();
         Expense expense = expenseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Expense not found with id: " + id));
+
+        if (!expense.getUser().getUserId().equals(currentUser.getUserId())) {
+            throw new ResourceNotFoundException("Expense not found with id: " + id);
+        }
 
         expenseRepository.delete(expense);
     }

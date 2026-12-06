@@ -10,7 +10,12 @@ import org.springframework.web.bind.annotation.*;
 
 import com.kaushik.expensetracker.dto.AuthResponse;
 import com.kaushik.expensetracker.dto.LoginRequest;
+import com.kaushik.expensetracker.entity.RevokedToken;
+import com.kaushik.expensetracker.repository.RevokedTokenRepository;
 import com.kaushik.expensetracker.security.JwtService;
+
+import java.time.ZoneId;
+import java.util.Date;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -18,12 +23,15 @@ public class AuthController {
 
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final RevokedTokenRepository revokedTokenRepository;
 
     public AuthController(
             AuthenticationManager authenticationManager,
-            JwtService jwtService) {
+            JwtService jwtService,
+            RevokedTokenRepository revokedTokenRepository) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.revokedTokenRepository = revokedTokenRepository;
     }
 
     @PostMapping("/login")
@@ -45,5 +53,27 @@ public class AuthController {
                 .build();
 
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @RequestHeader("Authorization") String authorizationHeader) {
+
+        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+            String token = authorizationHeader.substring(7);
+            String jti = jwtService.extractJti(token);
+            long expirationMillis = jwtService.extractExpiration(token);
+
+            RevokedToken revokedToken = RevokedToken.builder()
+                    .jti(jti)
+                    .expiryDate(new Date(expirationMillis).toInstant()
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDateTime())
+                    .build();
+
+            revokedTokenRepository.save(revokedToken);
+        }
+
+        return ResponseEntity.noContent().build();
     }
 }
