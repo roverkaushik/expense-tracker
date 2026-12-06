@@ -118,6 +118,7 @@ const Dashboard = () => {
   const [incomeInput, setIncomeInput] = useState('');
   const [chartType, setChartType] = useState('area');
   const { theme, toggleTheme } = useTheme();
+  const [selectedMonth, setSelectedMonth] = useState(new Date().toISOString().slice(0, 7));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
@@ -151,8 +152,26 @@ const Dashboard = () => {
     setLoading(false);
   };
 
-  const totalExpense = expenses.reduce((sum, exp) => sum + Number(exp.amount || 0), 0);
-  const categoryTotals = expenses.reduce((acc, exp) => {
+  // Monthly filtering
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  const monthExpenses = selectedMonth ? expenses.filter((exp) => exp.expenseDate?.slice(0, 7) === selectedMonth) : expenses;
+  const monthTotal = monthExpenses.reduce((sum, exp) => sum + Number(exp.amount || 0), 0);
+
+  // Historical monthly data
+  const monthlyData = expenses.reduce((acc, exp) => {
+    const m = exp.expenseDate?.slice(0, 7);
+    if (!m) return acc;
+    acc[m] = (acc[m] || 0) + Number(exp.amount || 0);
+    return acc;
+  }, {});
+  const monthlyHistory = Object.entries(monthlyData)
+    .map(([month, amount]) => ({ month, amount }))
+    .sort((a, b) => b.month.localeCompare(a.month));
+
+  // Use filtered month data for summary when a specific month is selected
+  const displayExpenses = selectedMonth === 'all' ? expenses : monthExpenses;
+  const totalExpense = displayExpenses.reduce((sum, exp) => sum + Number(exp.amount || 0), 0);
+  const categoryTotals = displayExpenses.reduce((acc, exp) => {
     acc[exp.category] = (acc[exp.category] || 0) + Number(exp.amount || 0);
     return acc;
   }, {});
@@ -208,7 +227,7 @@ const Dashboard = () => {
     XLSX.writeFile(wb, `expense-dashboard-${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
-  const dailyTotals = expenses.reduce((acc, exp) => {
+  const dailyTotals = displayExpenses.reduce((acc, exp) => {
     const d = exp.expenseDate;
     acc[d] = (acc[d] || 0) + Number(exp.amount || 0);
     return acc;
@@ -236,10 +255,21 @@ const Dashboard = () => {
     <div style={{ padding: '20px', minHeight: '400px', fontFamily: 'Arial, sans-serif', background: t.pageBg, color: t.text }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <h2 style={{ color: t.text, margin: 0 }}>Expense Dashboard</h2>
-        <button onClick={toggleTheme} style={{ padding: '0.5rem 1rem', background: t.toggleBg, color: t.text, border: `1px solid ${t.border}`, borderRadius: '4px', cursor: 'pointer' }}>
-          {theme === 'light' ? <Moon style={{ width: 18, height: 18, marginRight: 0.5 }} /> : <Sun style={{ width: 18, height: 18, marginRight: 0.5 }} />}
-          {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
-        </button>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <label style={{ fontSize: '0.9rem', color: t.textMuted, marginRight: '0.4rem' }}>Month:</label>
+          <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} style={{ padding: '0.4rem 0.6rem', border: `1px solid ${t.border}`, borderRadius: '4px', background: t.inputBg, color: t.text, fontSize: '0.9rem' }}>
+            {monthlyHistory.map((m) => (
+              <option key={m.month} value={m.month}>
+                {new Date(m.month + '-01').toLocaleDateString(undefined, { year: 'numeric', month: 'long' })}
+              </option>
+            ))}
+            <option value="all">All Time</option>
+          </select>
+          <button onClick={toggleTheme} style={{ padding: '0.5rem 1rem', background: t.toggleBg, color: t.text, border: `1px solid ${t.border}`, borderRadius: '4px', cursor: 'pointer' }}>
+            {theme === 'light' ? <Moon style={{ width: 18, height: 18, marginRight: 0.5 }} /> : <Sun style={{ width: 18, height: 18, marginRight: 0.5 }} />}
+            {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+          </button>
+        </div>
       </div>
       <button onClick={exportToExcel} style={{ padding: '0.6rem 1.2rem', background: '#3498db', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', marginBottom: '1rem', marginRight: '0.5rem' }}>
         Export to Excel
@@ -441,6 +471,42 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Monthly History Section */}
+      <div style={{ background: t.cardBg, padding: '1.5rem', borderRadius: '8px', boxShadow: t.cardShadow, marginBottom: '2rem', border: `1px solid ${t.border}` }}>
+        <h3 style={{ marginBottom: '1rem', color: t.text }}>Monthly Expense History</h3>
+        {monthlyHistory.length === 0 ? (
+          <p style={{ color: t.textMuted }}>No expense history found.</p>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '0.5rem' }}>
+              <thead>
+                <tr>
+                  <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: `2px solid ${t.border}`, background: t.tableHeaderBg }}>Month</th>
+                  <th style={{ padding: '0.8rem', textAlign: 'right', borderBottom: `2px solid ${t.border}`, background: t.tableHeaderBg }}>Total Expense</th>
+                  <th style={{ padding: '0.8rem', textAlign: 'right', borderBottom: `2px solid ${t.border}`, background: t.tableHeaderBg }}>% of Income</th>
+                </tr>
+              </thead>
+              <tbody>
+                {monthlyHistory.map((m) => {
+                  const pct = income && Number(income) > 0 ? (m.amount / Number(income)) * 100 : 0;
+                  const isCurrent = m.month === selectedMonth;
+                  return (
+                    <tr key={m.month} style={{ borderBottom: `1px solid ${t.tableBorder}`, background: isCurrent ? t.tableRowHover : 'transparent' }}>
+                      <td style={{ padding: '0.8rem', color: t.text, fontWeight: isCurrent ? '600' : '400' }}>
+                        {new Date(m.month + '-01').toLocaleDateString(undefined, { year: 'numeric', month: 'long' })}
+                        {isCurrent && <span style={{ marginLeft: '0.5rem', fontSize: '0.75rem', color: '#2ecc71' }}>(Current)</span>}
+                      </td>
+                      <td style={{ padding: '0.8rem', textAlign: 'right', color: t.text }}>{currency(m.amount)}</td>
+                      <td style={{ padding: '0.8rem', textAlign: 'right', color: t.textMuted }}>{pct.toFixed(1)}%</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       <div style={{ background: t.cardBg, padding: '1.5rem', borderRadius: '8px', boxShadow: t.cardShadow, marginBottom: '2rem', border: `1px solid ${t.border}` }}>
