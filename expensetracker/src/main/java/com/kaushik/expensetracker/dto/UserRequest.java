@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,4 +28,7 @@ public class UserRequest {
     @NotBlank(message = "Password is required")
     @Size(min = 8, message = "Password must be at least 8 characters")
     private String password;
+    @jakarta.validation.constraints.DecimalMin(value = "0", message = "Monthly income cannot be negative")
+    @jakarta.validation.constraints.Digits(integer = 10, fraction = 2, message = "Monthly income can have maximum 2 decimal places")
+    private BigDecimal monthlyIncome;
 }

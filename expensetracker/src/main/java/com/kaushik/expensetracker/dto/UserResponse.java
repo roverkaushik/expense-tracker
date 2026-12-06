@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,5 +18,6 @@ public class UserResponse {
     private String lastName;
     private String email;
     private String contactNumber;
+    private BigDecimal monthlyIncome;
 
 }

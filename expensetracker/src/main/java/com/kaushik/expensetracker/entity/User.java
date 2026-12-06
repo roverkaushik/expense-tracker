@@ -3,6 +3,7 @@ package com.kaushik.expensetracker.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 @Entity
 @Table(name="users")
@@ -24,6 +25,8 @@ public class User {
     private String email;
     private String password;
     private String contactNumber;
+    @Column(precision = 12, scale = 2)
+    private BigDecimal monthlyIncome;
     private LocalDateTime createdAt;
     private LocalDateTime lastLoggedIn;
     @Column(nullable = false)

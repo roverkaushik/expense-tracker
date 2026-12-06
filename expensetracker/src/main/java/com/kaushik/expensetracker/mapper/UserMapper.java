@@ -20,7 +20,7 @@ public class UserMapper {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setContactNumber(request.getContactNumber());
-        user.setPassword(request.getPassword());
+        user.setMonthlyIncome(request.getMonthlyIncome());
 
         return user;
     }
@@ -38,6 +38,7 @@ public class UserMapper {
         userResponse.setLastName(user.getLastName());
         userResponse.setEmail(user.getEmail());
         userResponse.setContactNumber(user.getContactNumber());
+        userResponse.setMonthlyIncome(user.getMonthlyIncome());
 
         return userResponse;
     }

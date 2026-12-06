@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Users from './pages/Users';
+import Expense from './pages/Expense';
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
               element={<ProtectedRoute />}
             >
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/expenses" element={<Expense />} />
               <Route path="/users" element={<Users />} />
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
             </Route>

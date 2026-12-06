@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.kaushik.expensetracker.entity.User;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -95,5 +96,19 @@ public class UserServiceImpl implements UserService {
         expenseRepository.deleteByUser_UserId(userId);
 
         userRepository.delete(user);
+    }
+
+    @Override
+    @Transactional
+    public UserResponse updateMonthlyIncome(Long userId, BigDecimal monthlyIncome) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException(
+                        "User not found with userId: " + userId));
+
+        user.setMonthlyIncome(monthlyIncome);
+
+        User updatedUser = userRepository.save(user);
+
+        return userMapper.toResponse(updatedUser);
     }
 }

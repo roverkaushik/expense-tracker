@@ -50,6 +50,8 @@ export const userAPI = {
   getUserById: (id) => api.get(`/users/${id}`),
   updateUser: (id, userData) => api.put(`/users/${id}`, userData),
   deleteUser: (id) => api.delete(`/users/${id}`),
+  getMe: () => api.get('/users/me'),
+  updateIncome: (monthlyIncome) => api.put('/users/me/income', { monthlyIncome }),
 };
 
 export const expenseAPI = {
