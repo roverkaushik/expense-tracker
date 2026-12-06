@@ -46,6 +46,11 @@ const THEMES = {
     categoryBarBg: '#ecf0f1',
     toggleBg: '#e2e8f0',
     toggleKnob: '#ffffff',
+    axisColor: '#999999',
+    primaryColor: '#3498db',
+    secondaryColor: '#e74c3c',
+    areaColor: '#10b981',
+    areaColor2: '#3498db',
   },
   dark: {
     pageBg: '#0a0e14',
@@ -59,7 +64,7 @@ const THEMES = {
     tableHeaderBg: '#1e293b',
     tableBorder: '#334155',
     tableRowHover: '#1a2333',
-    chartPanelBg: '#f8f9fa',
+    chartPanelBg: '#1e293b',
     errorBg: '#7f1d1d',
     errorText: '#fca5a5',
     errorBorder: '#991b1b',
@@ -73,6 +78,11 @@ const THEMES = {
     categoryBarBg: '#334155',
     toggleBg: '#475569',
     toggleKnob: '#ffffff',
+    axisColor: '#64748b',
+    primaryColor: '#3b82f6',
+    secondaryColor: '#ef4444',
+    areaColor: '#22c55e',
+    areaColor2: '#3b82f6',
   },
 };
 
@@ -316,24 +326,42 @@ const Dashboard = () => {
                   </PieChart>
                 ) : chartType === 'bar' ? (
                   <BarChart data={areaChartData}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="day" stroke="#999" fontSize={10} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#999" fontSize={10} tickLine={false} axisLine={false} />
-                    <Tooltip />
-                    <Bar dataKey="amount" fill="#3498db" radius={[4, 4, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={t.axisColor} />
+                    <XAxis dataKey="day" stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} />
+                    <YAxis stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: t.cardBg,
+                        border: `1px solid ${t.border}`,
+                        borderRadius: '12px',
+                        color: t.text,
+                      }}
+                      labelStyle={{ color: t.text, fontSize: '12px', fontWeight: 'bold' }}
+                      itemStyle={{ color: t.primaryColor, fontSize: '13px' }}
+                    />
+                    <Bar dataKey="amount" fill={t.primaryColor} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 ) : (
                   <AreaChart data={areaChartData}>
                     <defs>
                       <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                        <stop offset="5%" stopColor={t.areaColor} stopOpacity={0.25} />
+                        <stop offset="95%" stopColor={t.areaColor} stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <XAxis dataKey="day" stroke="#999" fontSize={10} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#999" fontSize={10} tickLine={false} axisLine={false} domain={[0, maxArea]} />
-                    <Tooltip />
-                    <Area type="monotone" dataKey="amount" stroke="#10b981" strokeWidth={2} fillOpacity={1} fill="url(#colorExpense)" />
+                    <XAxis dataKey="day" stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} />
+                    <YAxis stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} domain={[0, maxArea]} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: t.cardBg,
+                        border: `1px solid ${t.border}`,
+                        borderRadius: '12px',
+                        color: t.text,
+                      }}
+                      labelStyle={{ color: t.text, fontSize: '12px', fontWeight: 'bold' }}
+                      itemStyle={{ color: t.areaColor, fontSize: '13px' }}
+                    />
+                    <Area type="monotone" dataKey="amount" stroke={t.areaColor} strokeWidth={2} fillOpacity={1} fill="url(#colorExpense)" />
                   </AreaChart>
                 )}
                 {areaChartData.length === 0 && (
@@ -366,24 +394,42 @@ const Dashboard = () => {
                   </PieChart>
                 ) : chartType === 'bar' ? (
                   <BarChart data={categoryChartData}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="name" stroke="#999" fontSize={10} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#999" fontSize={10} tickLine={false} axisLine={false} />
-                    <Tooltip />
-                    <Bar dataKey="value" fill="#e74c3c" radius={[4, 4, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={t.axisColor} />
+                    <XAxis dataKey="name" stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} />
+                    <YAxis stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: t.cardBg,
+                        border: `1px solid ${t.border}`,
+                        borderRadius: '12px',
+                        color: t.text,
+                      }}
+                      labelStyle={{ color: t.text, fontSize: '12px', fontWeight: 'bold' }}
+                      itemStyle={{ color: t.secondaryColor, fontSize: '13px' }}
+                    />
+                    <Bar dataKey="value" fill={t.secondaryColor} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 ) : (
                   <AreaChart data={categoryChartData}>
                     <defs>
                       <linearGradient id="colorCat" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#3498db" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#3498db" stopOpacity={0} />
+                        <stop offset="5%" stopColor={t.areaColor2} stopOpacity={0.25} />
+                        <stop offset="95%" stopColor={t.areaColor2} stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <XAxis dataKey="name" stroke="#999" fontSize={10} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#999" fontSize={10} tickLine={false} axisLine={false} domain={[0, maxCat]} />
-                    <Tooltip />
-                    <Area type="monotone" dataKey="value" stroke="#3498db" strokeWidth={2} fillOpacity={1} fill="url(#colorCat)" />
+                    <XAxis dataKey="name" stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} />
+                    <YAxis stroke={t.axisColor} fontSize={10} tickLine={false} axisLine={false} domain={[0, maxCat]} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: t.cardBg,
+                        border: `1px solid ${t.border}`,
+                        borderRadius: '12px',
+                        color: t.text,
+                      }}
+                      labelStyle={{ color: t.text, fontSize: '12px', fontWeight: 'bold' }}
+                      itemStyle={{ color: t.areaColor2, fontSize: '13px' }}
+                    />
+                    <Area type="monotone" dataKey="value" stroke={t.areaColor2} strokeWidth={2} fillOpacity={1} fill="url(#colorCat)" />
                   </AreaChart>
                 )}
                 {categoryChartData.length === 0 && (
@@ -410,20 +456,20 @@ const Dashboard = () => {
         </form>
       </div>
 
-      <div style={{ background: t.cardBg, padding: '1.5rem', borderRadius: '8px', boxShadow: t.cardShadow, border: `1px solid ${t.border}` }}>
+      <div style={{ background: t.cardBg, padding: '1.5rem', borderRadius: '8px', boxShadow: t.cardShadow, marginBottom: '2rem', border: `1px solid ${t.border}` }}>
         <h3 style={{ marginBottom: '0.75rem', color: t.text }}>Income vs Expense</h3>
         <div style={{ marginBottom: '0.5rem', fontSize: '0.9rem', color: t.textMuted }}>
           {income == null ? 'Set your monthly income to see the ratio.' : `You have spent ${currency(totalExpense)} out of ${currency(income)} (${percent.toFixed(1)}% of income).`}
         </div>
         <div style={{ background: t.progressBg, height: '24px', borderRadius: '12px', overflow: 'hidden', width: '100%' }}>
-          <div style={{ height: '100%', width: income == null ? 0 : Math.min(percent, 100), background: overboard ? '#e74c3c' : percent > 70 ? '#f39c12' : '#2ecc71', transition: 'width 0.5s ease' }} />
+          <div style={{ height: '100%', width: income == null ? '0%' : `${Math.min(percent, 100)}%`, background: overboard ? '#e74c3c' : percent > 70 ? '#f39c12' : '#2ecc71', transition: 'width 0.5s ease' }} />
           {income != null && percent > 100 && (
             <div style={{ position: 'relative', top: '-26px', left: '100%', transform: 'translateX(-100%)', fontSize: '0.75rem', color: '#c0392b', whiteSpace: 'nowrap' }}>Over budget</div>
           )}
         </div>
       </div>
 
-      <div style={{ background: t.cardBg, padding: '1.5rem', borderRadius: '8px', boxShadow: t.cardShadow, border: `1px solid ${t.border}` }}>
+      <div style={{ background: t.cardBg, padding: '1.5rem', borderRadius: '8px', boxShadow: t.cardShadow, marginBottom: '2rem', border: `1px solid ${t.border}` }}>
         <h3 style={{ marginBottom: '1rem', color: t.text }}>Expenses by Category</h3>
         {expenses.length === 0 ? (
           <p style={{ color: t.textMuted }}>No expenses found. Add expenses on the Expenses page.</p>
