@@ -3,7 +3,9 @@ package com.kaushik.expensetracker.service;
 import com.kaushik.expensetracker.common.exception.DuplicateResourceException;
 import com.kaushik.expensetracker.dto.UserRequest;
 import com.kaushik.expensetracker.dto.UserResponse;
+import com.kaushik.expensetracker.entity.Expense;
 import com.kaushik.expensetracker.mapper.UserMapper;
+import com.kaushik.expensetracker.repository.ExpenseRepository;
 import com.kaushik.expensetracker.repository.UserRepository;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,13 +23,16 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+    private final ExpenseRepository expenseRepository;
 
     public UserServiceImpl(UserRepository userRepository,
             UserMapper userMapper,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            ExpenseRepository expenseRepository) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
         this.passwordEncoder = passwordEncoder;
+        this.expenseRepository = expenseRepository;
     }
 
     @Override
@@ -85,6 +90,9 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException(
                         "User not found with userId: " + userId));
+
+        // Delete all expenses belonging to this user first
+        expenseRepository.deleteByUser_UserId(userId);
 
         userRepository.delete(user);
     }

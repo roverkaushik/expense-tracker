@@ -26,4 +26,6 @@ public class User {
     private String contactNumber;
     private LocalDateTime createdAt;
     private LocalDateTime lastLoggedIn;
+    @Column(nullable = false)
+    private String role = "USER";
 }

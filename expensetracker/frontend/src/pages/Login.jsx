@@ -20,7 +20,7 @@ const Login = () => {
       const token = response.data.accessToken;
       // Decode JWT payload to get user info (email is the subject)
       const payload = JSON.parse(atob(token.split('.')[1]));
-      login(token, { email: payload.sub, token });
+      login(token, { email: payload.sub, role: payload.role, token });
       navigate('/dashboard');
     } catch (err) {
       console.error('Login error:', err);

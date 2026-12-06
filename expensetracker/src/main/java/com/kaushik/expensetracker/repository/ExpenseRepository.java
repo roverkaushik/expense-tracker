@@ -11,4 +11,5 @@ public interface ExpenseRepository extends JpaRepository<Expense,Long> {
 
     List<Expense> findAllByUser_UserId(Long userId);
 
+    void deleteByUser_UserId(Long userId);
 }

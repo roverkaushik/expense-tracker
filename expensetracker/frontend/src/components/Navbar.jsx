@@ -25,9 +25,9 @@ const Navbar = () => {
         {isAuthenticated ? (
           <>
             <Link to="/dashboard">Expenses</Link>
-            <Link to="/users">Users</Link>
+            {user?.role === 'ADMIN' && <Link to="/users">Users</Link>}
             <button className="btn btn-outline" onClick={handleLogout}>
-              Logout ({user?.email})
+              Logout ({user?.email}) ({user?.role})
             </button>
           </>
         ) : (

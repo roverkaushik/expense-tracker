@@ -1,7 +1,18 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { userAPI } from '../services/api';
 
 const Users = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  // Restrict to admin users only
+  if (user?.role !== 'ADMIN') {
+    navigate('/dashboard', { replace: true });
+    return null;
+  }
+
   const [users, setUsers] = useState([]);
   const [form, setForm] = useState({
     firstName: '',

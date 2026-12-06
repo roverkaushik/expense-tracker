@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.*;
 import com.kaushik.expensetracker.dto.AuthResponse;
 import com.kaushik.expensetracker.dto.LoginRequest;
 import com.kaushik.expensetracker.entity.RevokedToken;
+import com.kaushik.expensetracker.entity.User;
 import com.kaushik.expensetracker.repository.RevokedTokenRepository;
+import com.kaushik.expensetracker.repository.UserRepository;
 import com.kaushik.expensetracker.security.JwtService;
 
 import java.time.ZoneId;
@@ -24,14 +26,17 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final RevokedTokenRepository revokedTokenRepository;
+    private final UserRepository userRepository;
 
     public AuthController(
             AuthenticationManager authenticationManager,
             JwtService jwtService,
-            RevokedTokenRepository revokedTokenRepository) {
+            RevokedTokenRepository revokedTokenRepository,
+            UserRepository userRepository) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.revokedTokenRepository = revokedTokenRepository;
+        this.userRepository = userRepository;
     }
 
     @PostMapping("/login")
@@ -45,7 +50,10 @@ public class AuthController {
 
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
 
-        String token = jwtService.generateToken(userDetails);
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        String token = jwtService.generateToken(userDetails, user.getRole());
 
         AuthResponse response = AuthResponse.builder()
                 .accessToken(token)
