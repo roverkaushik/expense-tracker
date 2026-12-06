@@ -91,34 +91,34 @@ const Expense = () => {
   };
 
   return (
-    <div style={{ padding: '20px', minHeight: '400px', fontFamily: 'Arial, sans-serif' }}>
-      <h2 style={{ color: '#333' }}>Expense Management</h2>
+    <div style={{ padding: '20px', minHeight: '400px', fontFamily: 'Arial, sans-serif', background: 'var(--page-bg)', color: 'var(--text)' }}>
+      <h2 style={{ color: 'var(--text)' }}>Expense Management</h2>
       {apiError && (
-        <div style={{ background: '#fdecea', color: '#c0392b', padding: '1rem', borderRadius: '4px', marginBottom: '1rem', border: '1px solid #f5c6c6' }}>
+        <div style={{ background: 'var(--error-bg)', color: 'var(--error-text)', padding: '1rem', borderRadius: '4px', marginBottom: '1rem', border: '1px solid var(--error-border)' }}>
           <strong>API Error:</strong> {apiError}
         </div>
       )}
       {error && (
-        <div style={{ background: '#fdecea', color: '#c0392b', padding: '1rem', borderRadius: '4px', marginBottom: '1rem', border: '1px solid #f5c6c6' }}>
+        <div style={{ background: 'var(--error-bg)', color: 'var(--error-text)', padding: '1rem', borderRadius: '4px', marginBottom: '1rem', border: '1px solid var(--error-border)' }}>
           {error}
         </div>
       )}
       {success && (
-        <div style={{ background: '#e8f8f5', color: '#27ae60', padding: '1rem', borderRadius: '4px', marginBottom: '1rem', border: '1px solid #bcdbc4' }}>
+        <div style={{ background: 'var(--success-bg)', color: 'var(--success-text)', padding: '1rem', borderRadius: '4px', marginBottom: '1rem', border: '1px solid var(--success-border)' }}>
           {success}
         </div>
       )}
-      <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)', marginBottom: '2rem' }}>
-        <h3 style={{ marginBottom: '1rem', color: '#333' }}>{editingId ? 'Edit Expense' : 'Add New Expense'}</h3>
+      <div style={{ background: 'var(--card-bg)', padding: '1.5rem', borderRadius: '8px', boxShadow: 'var(--card-shadow)', marginBottom: '2rem', border: '1px solid var(--border)' }}>
+        <h3 style={{ marginBottom: '1rem', color: 'var(--text)' }}>{editingId ? 'Edit Expense' : 'Add New Expense'}</h3>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: '#555' }}>Amount</label>
-              <input type="number" step="0.01" name="amount" required value={form.amount} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid #ddd', borderRadius: '4px' }} />
+              <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: 'var(--text-muted)' }}>Amount</label>
+              <input type="number" step="0.01" name="amount" required value={form.amount} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--input-border)', borderRadius: '4px', background: 'var(--input-bg)', color: 'var(--text)' }} />
             </div>
             <div>
-              <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: '#555' }}>Category</label>
-              <select name="category" required value={form.category} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid #ddd', borderRadius: '4px' }}>
+              <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: 'var(--text-muted)' }}>Category</label>
+              <select name="category" required value={form.category} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--input-border)', borderRadius: '4px', background: 'var(--input-bg)', color: 'var(--text)' }}>
                 <option value="">Select Category</option>
                 <option value="Food & Dining">Food & Dining</option>
                 <option value="Housing & Utilities">Housing & Utilities</option>
@@ -140,12 +140,12 @@ const Expense = () => {
             </div>
           </div>
           <div>
-            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: '#555' }}>Description</label>
-            <input type="text" name="description" value={form.description} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid #ddd', borderRadius: '4px' }} />
+            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: 'var(--text-muted)' }}>Description</label>
+            <input type="text" name="description" value={form.description} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--input-border)', borderRadius: '4px', background: 'var(--input-bg)', color: 'var(--text)' }} />
           </div>
           <div>
-            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: '#555' }}>Expense Date</label>
-            <input type="date" name="expenseDate" required value={form.expenseDate} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid #ddd', borderRadius: '4px' }} />
+            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: 'var(--text-muted)' }}>Expense Date</label>
+            <input type="date" name="expenseDate" required value={form.expenseDate} onChange={handleChange} style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--input-border)', borderRadius: '4px', background: 'var(--input-bg)', color: 'var(--text)' }} />
           </div>
           <button type="submit" disabled={loading} style={{ padding: '0.6rem 1.2rem', background: loading ? '#95a5a6' : '#3498db', color: '#fff', border: 'none', borderRadius: '4px', cursor: loading ? 'not-allowed' : 'pointer' }}>
             {loading ? 'Saving...' : editingId ? 'Update Expense' : 'Add Expense'}
@@ -157,32 +157,32 @@ const Expense = () => {
           )}
         </form>
       </div>
-      <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-        <h3 style={{ marginBottom: '1rem', color: '#333' }}>Your Expenses</h3>
+      <div style={{ background: 'var(--card-bg)', padding: '1.5rem', borderRadius: '8px', boxShadow: 'var(--card-shadow)', border: '1px solid var(--border)' }}>
+        <h3 style={{ marginBottom: '1rem', color: 'var(--text)' }}>Your Expenses</h3>
         {loading ? (
-          <p style={{ color: '#666' }}>Loading...</p>
+          <p style={{ color: 'var(--text-muted)' }}>Loading...</p>
         ) : apiError ? (
-          <p style={{ color: '#c0392b' }}>Unable to load expenses: {apiError}</p>
+          <p style={{ color: 'var(--error-text)' }}>Unable to load expenses: {apiError}</p>
         ) : expenses.length === 0 ? (
-          <p style={{ color: '#666' }}>No expenses found. Add your first expense above!</p>
+          <p style={{ color: 'var(--text-muted)' }}>No expenses found. Add your first expense above!</p>
         ) : (
           <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1rem' }}>
             <thead>
               <tr>
-                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid #eee', background: '#f8f9fa' }}>Amount</th>
-                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid #eee', background: '#f8f9fa' }}>Category</th>
-                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid #eee', background: '#f8f9fa' }}>Description</th>
-                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid #eee', background: '#f8f9fa' }}>Date</th>
-                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid #eee', background: '#f8f9fa' }}>Actions</th>
+                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid var(--table-border)', background: 'var(--table-header-bg)' }}>Amount</th>
+                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid var(--table-border)', background: 'var(--table-header-bg)' }}>Category</th>
+                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid var(--table-border)', background: 'var(--table-header-bg)' }}>Description</th>
+                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid var(--table-border)', background: 'var(--table-header-bg)' }}>Date</th>
+                <th style={{ padding: '0.8rem', textAlign: 'left', borderBottom: '1px solid var(--table-border)', background: 'var(--table-header-bg)' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
               {expenses.map((exp) => (
-                <tr key={exp.id} style={{ borderBottom: '1px solid #eee' }}>
-                  <td style={{ padding: '0.8rem' }}>{exp.amount}</td>
-                  <td style={{ padding: '0.8rem' }}>{exp.category}</td>
-                  <td style={{ padding: '0.8rem' }}>{exp.description || '-'}</td>
-                  <td style={{ padding: '0.8rem' }}>{exp.expenseDate}</td>
+                <tr key={exp.id} style={{ borderBottom: '1px solid var(--table-border)' }}>
+                  <td style={{ padding: '0.8rem', color: 'var(--text)' }}>{exp.amount}</td>
+                  <td style={{ padding: '0.8rem', color: 'var(--text)' }}>{exp.category}</td>
+                  <td style={{ padding: '0.8rem', color: 'var(--text)' }}>{exp.description || '-'}</td>
+                  <td style={{ padding: '0.8rem', color: 'var(--text)' }}>{exp.expenseDate}</td>
                   <td style={{ padding: '0.8rem' }}>
                     <button onClick={() => handleEdit(exp)} style={{ padding: '0.3rem 0.6rem', background: 'transparent', color: '#3498db', border: '1px solid #3498db', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem', marginRight: '0.5rem' }}>Edit</button>
                     <button onClick={() => handleDelete(exp.id)} style={{ padding: '0.3rem 0.6rem', background: '#e74c3c', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem' }}>Delete</button>

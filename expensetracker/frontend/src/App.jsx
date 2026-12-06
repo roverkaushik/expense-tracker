@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
@@ -12,7 +13,8 @@ import Expense from './pages/Expense';
 const App = () => {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
         <Navbar />
         <div className="container">
           <Routes>
@@ -35,6 +37,7 @@ const App = () => {
           </Routes>
         </div>
       </BrowserRouter>
+      </ThemeProvider>
     </AuthProvider>
   );
 };
